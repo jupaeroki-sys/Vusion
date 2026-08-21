@@ -1,5 +1,6 @@
 ---
 layout: default
+title: Vusion
 ---
 
 <main id="vusion">
@@ -9,9 +10,8 @@ layout: default
       <span class="eyebrow">VISUAL MEMORIES, TIMELESS STORIES</span>
       <h1>Vusion</h1>
       <p>A visual universe where moments become memories and stories live forever.</p>
-
       <div class="hero-actions">
-        <a href="#explore" class="v-btn v-btn-primary">Explore Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#explore" class="v-btn v-btn-primary">Explore Now</a>
         <a href="#about" class="v-btn">About Vusion</a>
       </div>
     </div>
@@ -26,30 +26,37 @@ layout: default
       <button>Travel</button>
       <button>Street</button>
       <button>Minimal</button>
-      <button>Black & White</button>
-    </div>
-
-    <div class="view-controls">
-      <button class="active"><i class="fas fa-th-large"></i></button>
-      <button><i class="fas fa-grip-horizontal"></i></button>
     </div>
   </section>
 
   <section class="vusion-grid">
 
     {% for image in site.static_files %}
-      {% if image.path contains site.image_thumbs_loc %}
-      {% assign filename = image.path | split: "/" | last %}
-      <article class="vusion-card">
-        <a href="{{ site.image_fulls_loc }}/{{ filename }}" class="image-link">
-          <img src="{{ image.path | relative_url }}" alt="{{ filename | replace: '.jpg', '' | replace: '_', ' ' }}" loading="lazy">
-        </a>
-        <div class="card-meta">
-          <button><i class="far fa-heart"></i></button>
-          <span>Vusion</span>
-          <button><i class="far fa-bookmark"></i></button>
-        </div>
-      </article>
+      {% if image.path contains '/images/thumbs/' %}
+
+        {% assign filename = image.path | split: '/' | last %}
+
+        <article class="vusion-card">
+          <a href="{{ site.image_fulls_loc }}/{{ filename }}" class="image-link">
+            <img
+              src="{{ image.path | relative_url }}"
+              alt="{{ filename }}"
+              loading="lazy">
+          </a>
+
+          <div class="card-meta">
+            <button aria-label="Like">
+              <i class="far fa-heart"></i>
+            </button>
+
+            <span>Vusion</span>
+
+            <button aria-label="Save">
+              <i class="far fa-bookmark"></i>
+            </button>
+          </div>
+        </article>
+
       {% endif %}
     {% endfor %}
 
@@ -57,16 +64,15 @@ layout: default
 
   <section class="vusion-about" id="about">
     <div class="about-logo">
-      <div class="v-mark">V</div>
+      <img src="{{ '/images/vusion-logo.jpg' | relative_url }}" alt="Vusion">
     </div>
 
     <div>
       <span class="eyebrow">ABOUT VUSION</span>
-      <h2>See the world beautifully.</h2>
+      <h2>Visual memories. Timeless stories.</h2>
       <p>
-        Vusion is a space for dreamers, creators and explorers.
-        We believe every photograph holds a story, every moment has a soul,
-        and every memory deserves to be seen.
+        Vusion is a visual universe for discovering, preserving and sharing
+        beautiful moments. Every photograph tells a story.
       </p>
     </div>
 
@@ -74,19 +80,19 @@ layout: default
       <div>
         <i class="far fa-eye"></i>
         <h3>Our Vision</h3>
-        <p>To inspire the world through breathtaking visuals.</p>
+        <p>Inspire the world through meaningful visuals.</p>
       </div>
 
       <div>
         <i class="fas fa-camera"></i>
         <h3>What We Do</h3>
-        <p>Curate, discover and preserve visual stories.</p>
+        <p>Discover and preserve visual stories.</p>
       </div>
 
       <div>
         <i class="far fa-heart"></i>
-        <h3>Join the Journey</h3>
-        <p>Discover beauty in every moment.</p>
+        <h3>Our Journey</h3>
+        <p>See the beauty in every moment.</p>
       </div>
     </div>
   </section>
