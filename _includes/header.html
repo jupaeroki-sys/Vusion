@@ -1,25 +1,30 @@
-<title>{{ site.title }}</title>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<header id="vusion-header">
 
-<!-- Load resources -->
-<link rel="stylesheet" href="assets/css/main.min.css" />
-<noscript><link rel="stylesheet" href="assets/css/noscript.min.css" /></noscript>
-<link rel="stylesheet" href="assets/css/custom.min.css" />
+  <a href="{{ '/' | relative_url }}" class="vusion-brand">
+    <div class="brand-mark">V</div>
+    <div>
+      <strong>VUSION</strong>
+      <small>VISUAL MEMORIES, TIMELESS STORIES</small>
+    </div>
+  </a>
 
-<link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
+  <div class="vusion-search">
+    <i class="fas fa-search"></i>
+    <input type="search" placeholder="Search photos, places, people...">
+  </div>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,400,400italic">
+  <nav>
+    <a href="{{ '/' | relative_url }}" class="active">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+  </nav>
 
-{% if site.google_analytics %}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ site.google_analytics }}');
-</script>
-{% endif %}
+  <div class="header-actions">
+    <button aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    <a href="https://www.instagram.com/vusionverse" target="_blank" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+
+</header>
